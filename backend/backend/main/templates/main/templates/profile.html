@@ -1,0 +1,289 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR | Личный кабинет</title>
+    <link rel="stylesheet" href= {% static "/main/static/css/profile.css" %}>
+    <link rel="stylesheet" href={% static "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" %}>
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-main">
+        <div class="logo-container">
+            <img src="{% static "/main/static/img/Group 11.svg" %}" alt="HR Logo" class="logo">
+        </div>
+        
+        <nav class="nav-menu">
+            <button class="nav-btn" onclick="window.location.href='/'">Главная</button>
+            <button class="nav-btn" onclick="window.location.href='market'">Магазин</button>
+            <button class="nav-btn" onclick="window.location.href='mailto:lisovskijartem76@gmail.com'">Помощь</button>
+            <button class="nav-btn active" onclick="window.location.href='profile'">Личный кабинет</button>
+        </nav>
+        
+        <div class="profile-container">
+            <div class="notifications" id="notificationsBtn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-count" id="notificationCount">3</span>
+            </div>
+            <button class="profile-btn" id="profileMenuBtn">
+                <div class="profile-avatar">AC</div>
+                <span class="profile-name">Алексей</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Profile Sidebar -->
+        <aside class="profile-sidebar">
+            <!-- User Info Card -->
+            <div class="user-card">
+                <div class="user-avatar-large">AC</div>
+                <div class="user-info">
+                    <h3 class="user-name">Алексей Смирнов</h3>
+                    <p class="user-position">Senior Developer</p>
+                    <div class="user-status">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">Онлайн</span>
+                    </div>
+                    <div class="user-stats">
+                        <div class="stat">
+                            <i class="fas fa-star"></i>
+                            <span class="stat-value">9,999</span>
+                            <span class="stat-label">Очки</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-trophy"></i>
+                            <span class="stat-value">24</span>
+                            <span class="stat-label">Уровень</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span class="stat-value">186</span>
+                            <span class="stat-label">Дней</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Обзор</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-user"></i>
+                    <span>Профиль</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Задания</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-trophy"></i>
+                    <span>Достижения</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Покупки</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-friends"></i>
+                    <span>Друзья</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Настройки</span>
+                </a>
+            </nav>
+
+            <!-- Quick Stats -->
+            <div class="quick-stats">
+                <div class="stat-card">
+                    <i class="fas fa-clock" style="color: #4ecdc4;"></i>
+                    <div>
+                        <h4>18.5</h4>
+                        <p>Дней отпуска</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle" style="color: #00b894;"></i>
+                    <div>
+                        <h4>42</h4>
+                        <p>Выполнено задач</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="profile-content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h1>Добро пожаловать, Алексей! 👋</h1>
+                    <p>Сегодня 15 ноября 2025 г. У вас запланировано 2 встречи и 3 задания</p>
+                </div>
+                <div class="welcome-actions">
+                    <button class="action-btn primary" onclick="showQuickAction('vacation')">
+                        <i class="fas fa-plane"></i> Отпуск
+                    </button>
+                    <button class="action-btn secondary" onclick="showQuickAction('document')">
+                        <i class="fas fa-file"></i> Документы
+                    </button>
+                    <button class="action-btn secondary" onclick="showQuickAction('support')">
+                        <i class="fas fa-question-circle"></i> Поддержка
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Tasks Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-tasks"></i> Активные задания</h3>
+                        <a href="#" class="view-all">Все задания</a>
+                    </div>
+                    <div class="tasks-list" id="tasksList">
+                        <!-- Tasks will be loaded via JS -->
+                    </div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> Статистика</h3>
+                        <a href="#" class="view-all">Подробнее</a>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon" style="background: rgba(20, 130, 255, 0.1); color: #1482FF;">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div>
+                                <h4>9,999</h4>
+                                <p>Общий рейтинг</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" style="background: rgba(108, 92, 231, 0.1); color: #6c5ce7;">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div>
+                                <h4>24</h4>
+                                <p>Уровень</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" style="background: rgba(0, 184, 148, 0.1); color: #00b894;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h4>87%</h4>
+                                <p>Производительность</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon" style="background: rgba(255, 118, 117, 0.1); color: #ff7675;">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <h4>18.5</h4>
+                                <p>Дней отпуска</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> Последняя активность</h3>
+                        <a href="#" class="view-all">Вся активность</a>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity will be loaded via JS -->
+                    </div>
+                </div>
+
+                <!-- Documents -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-folder"></i> Документы</h3>
+                        <a href="#" class="view-all">Все документы</a>
+                    </div>
+                    <div class="documents-list" id="documentsList">
+                        <!-- Documents will be loaded via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Modal -->
+            <div class="quick-modal" id="quickModal">
+                <div class="quick-modal-content">
+                    <div class="modal-header">
+                        <h3 id="modalTitle">Быстрое действие</h3>
+                        <button class="close-btn" onclick="closeQuickModal()">&times;</button>
+                    </div>
+                    <div class="modal-body" id="modalBody">
+                        <!-- Modal content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Panel -->
+            <div class="notifications-panel" id="notificationsPanel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-bell"></i> Уведомления</h3>
+                    <button class="close-btn" onclick="closeNotifications()">&times;</button>
+                </div>
+                <div class="panel-body" id="notificationsList">
+                    <!-- Notifications will be loaded via JS -->
+                </div>
+                <div class="panel-footer">
+                    <button class="btn-secondary" onclick="markAllAsRead()">Отметить все как прочитанные</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>HR Profile</h4>
+                <p>Личный кабинет сотрудника</p>
+                <div class="social-links">
+                    <button class="social-btn"><i class="fab fa-vk"></i></button>
+                    <button class="social-btn"><i class="fab fa-telegram"></i></button>
+                    <button class="social-btn"><i class="fab fa-discord"></i></button>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Поддержка</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Частые вопросы</a></li>
+                    <li><a href="#">Техническая поддержка</a></li>
+                    <li><a href="#">Обратная связь</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +7 (914) 286-45-75</p>
+                <p><i class="fas fa-envelope"></i> hr-support@company.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 HR Profile System. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static '/main/static/js/profile.js' %}"></script>
+</body>
+</html>

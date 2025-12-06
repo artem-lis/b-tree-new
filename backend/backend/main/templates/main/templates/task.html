@@ -1,0 +1,267 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менеджер заданий</title>
+    <link rel="stylesheet" href= {% static "/main/static/css/task.css" %}>
+    <link rel="stylesheet" href={% static "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" %}>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выполнение задания</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Основная область выполнения задания -->
+        <div class="main-area">
+            <div class="assignment-header">
+                <h1 class="assignment-title">
+                    <i class="fas fa-code"></i> Практическое задание: Веб-приложение
+                </h1>
+                <div class="assignment-meta">
+                    <div class="assignment-info">
+                        <div class="assignment-info-item">
+                            <i class="fas fa-user"></i> Иван Петров
+                        </div>
+                        <div class="assignment-info-item">
+                            <i class="fas fa-calendar-alt"></i> Срок: 15.12.2023
+                        </div>
+                        <div class="assignment-info-item">
+                            <i class="fas fa-clock"></i> Осталось: 3 дня
+                        </div>
+                    </div>
+                    <div class="assignment-status status-in-progress">
+                        <i class="fas fa-spinner"></i> В процессе выполнения
+                    </div>
+                </div>
+            </div>
+            
+            <div class="assignment-content">
+                <div class="assignment-description">
+                    <h3><i class="fas fa-tasks"></i> Описание задания</h3>
+                    <p>Разработайте веб-приложение на JavaScript с использованием HTML5 и CSS3, которое отображает список пользователей и позволяет управлять им (добавлять, удалять, редактировать записи).</p>
+                    
+                    <h4 style="margin-top: 20px; color: #1a2980;">Требования:</h4>
+                    <ul class="requirements-list">
+                        <li>Использование современных возможностей ES6+</li>
+                        <li>Адаптивный дизайн (поддержка мобильных устройств)</li>
+                        <li>Валидация вводимых данных</li>
+                        <li>Локальное сохранение данных (localStorage)</li>
+                        <li>Удобный интерфейс с анимациями</li>
+                        <li>Код должен быть чистым и хорошо прокомментированным</li>
+                    </ul>
+                    
+                    <div class="hint-box">
+                        <h4><i class="fas fa-lightbulb"></i> Подсказка</h4>
+                        <p>Для работы с данными пользователей рекомендуется создать класс User с методами для управления состоянием. Не забудьте обрабатывать крайние случаи, такие как пустые поля или повторяющиеся email-адреса.</p>
+                    </div>
+                </div>
+                
+                <div class="work-area">
+                    <h3><i class="fas fa-edit"></i> Ваше решение</h3>
+                    
+                    <div class="code-editor">
+                        <div class="editor-header">
+                            <div class="editor-title">
+                                <i class="fas fa-file-code"></i> script.js
+                            </div>
+                            <div class="editor-actions">
+                                <button class="editor-action-btn" title="Форматировать код">
+                                    <i class="fas fa-indent"></i>
+                                </button>
+                                <button class="editor-action-btn" title="Проверить синтаксис">
+                                    <i class="fas fa-check-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="codeInput" placeholder="Введите ваш код здесь...">// Класс для работы с пользователями
+{% comment %} class UserManager {
+  constructor() {
+    this.users = this.loadUsers() || [];
+  }
+  
+  // Загрузка пользователей из localStorage
+  loadUsers() {
+    const usersJson = localStorage.getItem('users');
+    return usersJson ? JSON.parse(usersJson) : null;
+  }
+  
+  // Сохранение пользователей в localStorage
+  saveUsers() {
+    localStorage.setItem('users', JSON.stringify(this.users));
+  }
+  
+  // Добавление нового пользователя
+  addUser(userData) {
+    // Проверка валидности данных
+    if (!this.validateUserData(userData)) {
+      return false;
+    }
+    
+    // Проверка уникальности email
+    if (this.users.some(user => user.email === userData.email)) {
+      return false;
+    }
+    
+    // Добавление пользователя
+    this.users.push({
+      id: Date.now(),
+      ...userData
+    });
+    
+    this.saveUsers();
+    return true;
+  }
+  
+  // Валидация данных пользователя
+  validateUserData(userData) {
+    // Реализуйте проверку данных
+    return true;
+  }
+  
+  // Другие методы будут здесь...
+}</textarea> {% endcomment %}
+                    </div>
+                    
+                    <h4 style="margin-top: 30px; margin-bottom: 15px;">
+                        <i class="fas fa-file-alt"></i> Описание решения
+                    </h4>
+                    <textarea class="text-response-area" placeholder="Опишите ваш подход к решению, особенности реализации, возникшие трудности...">В данном решении я создал класс UserManager для управления пользователями. Класс включает методы для загрузки и сохранения данных в localStorage, добавления новых пользователей с валидацией данных. Для проверки уникальности email используется метод some(). В дальнейшем планируется добавить методы удаления, редактирования и фильтрации пользователей, а также реализовать UI-компоненты для взаимодействия с пользователем.</textarea>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Боковая панель с инструментами -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="timer">
+                    <div class="timer-display" id="timerDisplay">45:00</div>
+                    <div class="timer-label">Время работы над заданием</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" id="startTimer">
+                            <i class="fas fa-play"></i> Старт
+                        </button>
+                        <button class="timer-btn" id="pauseTimer">
+                            <i class="fas fa-pause"></i> Пауза
+                        </button>
+                        <button class="timer-btn" id="resetTimer">
+                            <i class="fas fa-redo"></i> Сброс
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fas fa-chart-line"></i> Прогресс</h3>
+                <div class="progress-section">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Выполнено</span>
+                        <span id="progressPercent">65%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fas fa-book"></i> Ресурсы</h3>
+                <ul class="resources-list">
+                    <li class="resource-item" onclick="openResource('mdn')">
+                        <div class="resource-icon">
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Документация JavaScript</div>
+                            <div style="font-size: 0.9rem; color: #666;">MDN Web Docs</div>
+                        </div>
+                    </li>
+                    <li class="resource-item" onclick="openResource('validator')">
+                        <div class="resource-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Валидатор кода</div>
+                            <div style="font-size: 0.9rem; color: #666;">Проверка синтаксиса</div>
+                        </div>
+                    </li>
+                    <li class="resource-item" onclick="openResource('examples')">
+                        <div class="resource-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Примеры кода</div>
+                            <div style="font-size: 0.9rem; color: #666;">Похожие решения</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fas fa-cog"></i> Настройки</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="autoSaveCheck" checked>
+                        <span>Автосохранение каждые 5 мин</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="darkModeCheck">
+                        <span>Темный режим редактора</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="syntaxCheck" checked>
+                        <span>Проверка синтаксиса</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="action-btn save-btn" id="saveBtn">
+                    <i class="fas fa-save"></i> Сохранить черновик
+                </button>
+                <button class="action-btn submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Сдать задание
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно подтверждения сдачи -->
+    <div class="modal" id="submitModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-paper-plane"></i>
+            </div>
+            <h2>Сдать задание?</h2>
+            <p>После сдачи задания вы не сможете вносить изменения в решение. Убедитесь, что выполнили все требования и проверили код.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-cancel" id="cancelSubmit">Вернуться</button>
+                <button class="modal-btn modal-confirm" id="confirmSubmit">Сдать задание</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно успешной сдачи -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon" style="color: #4CAF50;">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Задание успешно сдано!</h2>
+            <p>Ваше решение отправлено на проверку. Результат будет доступен в течение 3 рабочих дней.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-confirm" id="closeSuccess">Закрыть</button>
+            </div>
+        </div>
+    </div>
+    <script src = '{% static "/main/static/js/task.js" %}'>
+    </script>
+</body>
+</html>

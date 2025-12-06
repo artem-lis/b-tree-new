@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR | Магазин</title>
+    <link rel="stylesheet" href={% static "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" %}>
+    <link rel="stylesheet" href= {% static "/main/static/css/market.css" %}>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-main">
+        <div class="logo-container">
+            <img src="{% static "/main/static/img/Group 11.svg" %}" alt="HR Logo" class="logo">
+        </div>
+        
+        <nav class="nav-menu">
+            <button class="nav-btn" onclick="window.location.href='/'">Главная</button>
+            <button class="nav-btn active" onclick="window.location.href='market'">Магазин</button>
+            <button class="nav-btn" onclick="window.location.href='mailto:lisovskijartem76@gmail.com'">Помощь</button>
+            <button class="nav-btn" onclick="window.location.href='profile'">Личный кабинет</button>
+        </nav>
+        
+        <div class="cart-container">
+            <div class="cart-count" id="cartCount">0</div>
+            <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+            <div class="user-balance">
+                <i class="fas fa-star"></i>
+                <span id="userBalance">9999</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Categories Filter -->
+        <div class="categories-filter">
+            <button class="category-btn active" data-category="all">Все товары</button>
+            <button class="category-btn" data-category="clothing">Одежда</button>
+            <button class="category-btn" data-category="accessories">Аксессуары</button>
+            <button class="category-btn" data-category="limited">Лимитированные</button>
+            <button class="category-btn" data-category="sale">Распродажа</button>
+        </div>
+
+        <!-- Search and Sort -->
+        <div class="shop-controls">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск товаров..." class="search-input">
+            </div>
+            <div class="sort-container">
+                <select id="sortSelect" class="sort-select">
+                    <option value="popular">По популярности</option>
+                    <option value="price-low">Сначала дешевые</option>
+                    <option value="price-high">Сначала дорогие</option>
+                    <option value="new">Новинки</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="shop-grid" id="productsGrid">
+            <!-- Products will be loaded via JavaScript -->
+        </div>
+
+        <!-- Shopping Cart Modal -->
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-modal-content">
+                <div class="cart-header">
+                    <h3><i class="fas fa-shopping-cart"></i> Корзина</h3>
+                    <button class="close-btn" onclick="toggleCart()">&times;</button>
+                </div>
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>Итого:</span>
+                        <span id="cartTotal">0 ₽</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn-secondary" onclick="clearCart()">Очистить</button>
+                        <button class="btn-primary" onclick="checkout()">Оформить заказ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Quick View Modal -->
+        <div class="quickview-modal" id="quickviewModal">
+            <div class="quickview-content">
+                <button class="close-btn" onclick="closeQuickView()">&times;</button>
+                <div class="quickview-body" id="quickviewBody">
+                    <!-- Quick view content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Container -->
+        <div class="notification-container" id="notificationContainer"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Категории</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Одежда</a></li>
+                    <li><a href="#">Аксессуары</a></li>
+                    <li><a href="#">Лимитированные</a></li>
+                    <li><a href="#">Распродажа</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Поддержка</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Как купить</a></li>
+                    <li><a href="#">Возврат</a></li>
+                    <li><a href="#">Доставка</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p><i class="fas fa-phone"></i> +7 (914) 286-45-75</p>
+                <p><i class="fas fa-envelope"></i> shop@hr-game.com</p>
+                <div class="social-links">
+                    <button class="social-btn"><i class="fab fa-vk"></i></button>
+                    <button class="social-btn"><i class="fab fa-telegram"></i></button>
+                    <button class="social-btn"><i class="fab fa-discord"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 HR Store. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static '/main/static/js/market.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR | Главная</title>
+    <link rel="stylesheet" href="/static/main/css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="header-main">
+        <div class="logo-container">
+            <img src="/static/main/img/Group 11.svg" alt="HR Logo" class="logo">
+        </div>
+        
+        <nav class="nav-menu">
+            <button class="nav-btn active" onclick="window.location.href='index.html'">Главная</button>
+            <button class="nav-btn " onclick="window.location.href='market.html'">Магазин</button>
+            <button class="nav-btn" onclick="window.location.href='mailto:lisovskijartem76@gmail.com'">Помощь</button>
+            <button class="nav-btn" onclick="window.location.href='profile.html'">Личный кабинет</button>
+        </nav>
+        
+        <div class="cart-container">
+            <div class="cart-count" id="cartCount">0</div>
+            <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+            </button>
+            <div class="user-balance">
+                <i class="fas fa-star"></i>
+                <span id="userBalance">9999</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="column left-column">
+            <h2 class="section-title">Топ игроков</h2>
+            <div class="top-users" id="topUsers">
+            </div>
+        </section>
+
+        <section class="column middle-column">
+            <div class="section-header">
+                <h2 class="section-title">Задания</h2>
+                <div class="time-filter">
+                    <button class="filter-btn active" data-period="day">День</button>
+                    <button class="filter-btn" data-period="week">Неделя</button>
+                    <button class="filter-btn" data-period="month">Месяц</button>
+                </div>
+            </div>
+            
+            <div class="tasks-container" id="tasksContainer">
+            </div>
+        </section>
+
+        <section class="column right-column">
+
+            <div class="chat-section">
+                <h2 class="section-title">Чаты</h2>
+                <div class="chats-list" id="chatsList">
+                </div>
+            </div>
+
+            <div class="friends-section">
+                <h2 class="section-title">Друзья</h2>
+                <div class="friends-list" id="friendsList">
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="contact-info">
+                <h3>Контакты</h3>
+                <p><i class="fas fa-phone"></i> +7 (914) 286-45-75</p>
+                <p><i class="fas fa-envelope"></i> support@hr-game.com</p>
+            </div>
+            <div class="social-links">
+                <button class="social-btn"><i class="fab fa-vk"></i></button>
+                <button class="social-btn"><i class="fab fa-telegram"></i></button>
+                <button class="social-btn"><i class="fab fa-discord"></i></button>
+            </div>
+            <p class="copyright">© 2025 HR Game. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/static/main/js/index.js"></script>
+</body>
+</html>
